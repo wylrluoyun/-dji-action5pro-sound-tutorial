@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大疆 Action 5 Pro 提示音替换（刷机）图文教程</title>
+<style>
+:root{
+  --bg:#eef2f7; --card:#ffffff; --ink:#1c2430; --sub:#5b6675; --line:#e3e8ef;
+  --accent:#1668ff; --accent2:#00b3a4; --warn:#d9480f; --warn-bg:#fff4e6;
+  --tip-bg:#eef6ff; --code-bg:#f1f4f9; --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 70px}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#1d7cff33,transparent 60%),radial-gradient(800px 400px at 0% 110%,#00b3a433,transparent 60%),linear-gradient(135deg,#0b1526 0%,#101f3a 55%,#0c2740 100%);
+  color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.hero .wrap{position:relative;padding-bottom:0}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em;color:#9fd0ff;border:1px solid #ffffff2e;background:#ffffff12;padding:5px 14px;border-radius:999px}
+.tag i{width:7px;height:7px;border-radius:50%;background:#28d7c3;display:inline-block;box-shadow:0 0 10px #28d7c3}
+h1{font-size:36px;line-height:1.35;margin:18px 0 12px;font-weight:800;letter-spacing:.01em}
+.hero p.lead{margin:0;color:#c4d3e8;font-size:16.5px;max-width:820px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta span{font-size:13.5px;color:#dbe8fb;background:#ffffff14;border:1px solid #ffffff26;padding:5px 12px;border-radius:8px}
+.hero .risk{margin-top:22px;background:#ff5a1f1f;border:1px solid #ff8a4c66;color:#ffd9c2;border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.75}
+.hero .risk b{color:#ffb086}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 22px;margin:-26px 0 26px;position:relative;box-shadow:0 10px 30px #0b152612}
+.toc-title{font-size:13px;color:var(--sub);letter-spacing:.12em;margin-bottom:6px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+.toc a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-bottom:2px solid transparent;padding:2px 0}
+.toc a:hover{color:var(--accent);border-color:var(--accent)}
+h2{font-size:25px;margin:46px 0 18px;display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.01em}
+.h2-bar{width:6px;height:26px;border-radius:4px;background:linear-gradient(180deg,var(--accent),var(--accent2));display:inline-block}
+h3{font-size:19px;margin:30px 0 10px;font-weight:800}
+p{margin:10px 0}
+strong{color:#0c1a2e}
+code{font-family:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace;font-size:.88em;background:var(--code-bg);border:1px solid #e1e7f0;border-radius:6px;padding:1px 6px;color:#0b4fc4;overflow-wrap:anywhere}
+.callout{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:13px 16px;margin:16px 0;font-size:15px;line-height:1.8}
+.callout .co-icon{flex:none;font-size:17px;line-height:1.7}
+.callout.warn{background:var(--warn-bg);border:1px solid #ffc9a3;color:#7a3306}
+.callout.tip{background:var(--tip-bg);border:1px solid #c6dfff;color:#123a75}
+.callout.small{font-size:14px;margin:10px 0 4px;padding:10px 14px}
+ul,ol{margin:8px 0 12px;padding-left:24px}
+li{margin:5px 0}
+li>ol{margin:6px 0 8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:22px 0;box-shadow:0 6px 22px #0b15260a;overflow:hidden}
+.step-head{display:flex;align-items:center;gap:14px;padding:16px 24px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#f7faff,#ffffff)}
+.step-head h3{margin:0;font-size:19.5px}
+.step-badge{flex:none;font-size:12px;font-weight:800;letter-spacing:.1em;color:#fff;background:linear-gradient(135deg,var(--accent),#0a4fd6);padding:5px 11px;border-radius:7px;box-shadow:0 3px 10px #1668ff40}
+.step-body{padding:6px 24px 20px}
+figure{margin:16px 0 18px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:8px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;border-radius:8px}
+figcaption{font-size:13.5px;color:var(--sub);padding:8px 6px 2px;display:flex;gap:8px;align-items:baseline}
+figcaption span{flex:none;color:var(--accent);font-weight:700;font-size:12.5px;letter-spacing:.04em}
+.table-wrap{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:680px}
+thead th{background:#101f3a;color:#fff;text-align:left;padding:11px 14px;font-weight:700;white-space:nowrap}
+tbody td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#f8fafd}
+tbody tr:hover{background:#f0f6ff}
+footer{margin-top:44px;padding-top:18px;border-top:1px dashed #c9d3e0;color:var(--sub);font-size:13.5px;line-height:1.9}
+.totop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:#101f3a;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;box-shadow:0 8px 20px #101f3a40;opacity:.85}
+.totop:hover{opacity:1}
+@media (max-width:640px){
+  h1{font-size:26px}.hero{padding:36px 0 40px}.step-head,.step-body{padding-left:16px;padding-right:16px}
+  h2{font-size:21px}body{font-size:15.5px}
+}
+@media print{
+  body{background:#fff}.hero{background:#101f3a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .totop{display:none}.step{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="tag"><i></i>图文教程 · 根据 13:56 实操录屏整理</span>
+    <h1>大疆 DJI Action 5 Pro<br>提示音替换（刷机）完整教程</h1>
+    <p class="lead">从 9008 回读分区、备份，到用 AI 识别并批量转换 13 个系统提示音，再用 DiskGenius 写回镜像、刷回相机——按视频顺序一步步还原全部操作。</p>
+    <div class="meta">
+      <span>⏱ 原视频 13 分 56 秒</span><span>🧩 9 个操作步骤</span><span>🔊 13 个提示音文件</span><span>🛠 刷机匣 · Audacity · AI 助手 · DiskGenius</span>
+    </div>
+    <div class="risk"><b>⚠️ 风险提示：</b>刷机、修改系统分区有风险，可能导致设备无法开机、数据丢失或失去保修。请务必先完整备份；本教程仅作学习交流，操作后果自负。</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="toc">
+    <div class="toc-title">目 录 CONTENTS</div>
+    <ol><li><a href="#sec1">一、成果与原理</a></li><li><a href="#sec2">二、准备清单</a></li><li><a href="#sec3">三、操作步骤（共 9 步）</a></li><li><a href="#sec4">四、常见问题与排错</a></li><li><a href="#sec5">五、原视频时间轴</a></li></ol>
+  </nav>
+
+<h2 id="sec1"><span class="h2-bar"></span>一、成果与原理</h2>
+<ul>
+<li><strong>目标</strong>：把 Action 5 Pro 系统分区里 <code>vendor/etc/sound/</code> 目录下的 13 个提示音 WAV 换成自己喜欢的音频，文件名保持不变，刷回设备后开机 / 关机 / 录制 / 拍照 / 连拍时播放自定义声音。
+</li>
+<li><strong>原理（4 步）</strong>：
+<ol>
+<li>设备进入高通 9008（EDL）模式，用「刷机匣」的深度刷机功能回读 <code>system_a</code> 分区，得到 <code>system_a.img</code>；</li>
+<li>在电脑上修改 <code>system_a.img</code> 内 <code>vendor/etc/sound/</code> 的 13 个 WAV（同名、同格式替换）；</li>
+<li>用 DiskGenius 打开 ext4 镜像，把新音频拖进去覆盖原文件并保存；</li>
+<li>回到「刷机匣」，只勾选 <code>system_a</code>，选择修改后的 <code>system_a.img</code> 刷入设备。</li>
+</ol></li>
+</ul>
+<h2 id="sec2"><span class="h2-bar"></span>二、准备清单</h2>
+<h3>硬件</h3>
+<ul>
+<li>DJI Action 5 Pro 相机（电量 50% 以上，建议满电）
+</li>
+<li>数据线（能稳定传输数据的 USB 线）、Windows 电脑
+</li>
+</ul>
+<h3>软件与资料</h3>
+<div class="table-wrap"><table><thead><tr><th>工具 / 资料</th><th>用途</th><th>视频中的版本 / 说明</th></tr></thead><tbody><tr><td>刷机匣（GeekFlashTool）高通深度刷机</td><td>9008 连接、读信息、回读备份、刷入镜像</td><td>视频里回读文件夹名为 <code>GeekFlashTool_Readback_...</code></td></tr><tr><td>Audacity</td><td>编辑音频、清空元数据、导出符合格式的 WAV</td><td>audacity-win-4.0.2-x86_64</td></tr><tr><td>AI 助手（WorkBuddy AI / 豆包）</td><td>识别镜像里的音频文件、分析格式、批量转换并打包</td><td>模型选择 Deepseek-V4.1-Flash</td></tr><tr><td>DiskGenius 专业版</td><td>打开 <code>system_a.img</code>，替换 <code>/vendor/etc/sound/</code> 下的文件</td><td>V6.0.1.1645 x64</td></tr><tr><td>7-Zip</td><td>直接查看镜像内文件（可选）</td><td>—</td></tr><tr><td>你的自定义音频</td><td>要替换成的新提示音</td><td>时长建议 1 秒左右</td></tr></tbody></table></div>
+<h3>前置条件：解锁 BL 并进入 9008</h3>
+<p>视频中 UP 主的设备<strong>已经解锁 BL 并处于 9008 模式</strong>，所以直接从刷机开始。解锁 BL、进入 9008 的具体步骤，他在片中引用了 B 站 UP 主 <strong>蕾青Linnea</strong> 的教程视频：</p>
+<p><strong>《【全网首发视频教程】DJI Action 5Pro刷机、解BL锁、刷机、开启adb、开Minecraft服务器教程！》</strong>（2026-07-30 发布，链接在视频简介）。</p>
+<p>请先按该教程完成解锁与进 9008，再回到本教程。</p>
+<h2 id="sec3"><span class="h2-bar"></span>三、操作步骤（共 9 步）</h2>
+<section class="step"><div class="step-head"><span class="step-badge">STEP 1</span><h3>用刷机匣连接设备，读取分区信息</h3></div><div class="step-body">
+<ol>
+<li>打开「刷机匣」，左侧选择 <strong>QC/高通 → 深度刷机</strong>。</li>
+<li>点击 <strong>「选择设备/引导/配置」</strong>，搜索 <strong>「红魔」</strong>，在列表中选择 <strong>「红魔8系列」</strong>（资源包 1.0.0，骁龙 8 Gen 2 / UFS 引导）。</li>
+<div class="callout tip small"><span class="co-icon">💡</span><div>为什么选红魔8系列：Action 5 Pro 走高通 Firehose 协议，视频中实测该引导可用。</div></div>
+<li>端口选择 <strong>「自动」</strong>。</li>
+<li>打开 Windows「设备管理器」→「端口」，确认出现 <strong>Qualcomm HS-USB QDLoader 9008 (COM3)</strong>。</li>
+<li>点击右侧 <strong>「读信息」</strong>，等待日志跑完：<code>Firehose 发送NOP命令...成功</code> → <code>尝试配置设备: [ufs]... 配置成功! UFS/4096</code> → 获取软件信息 → <strong>当前槽位: A</strong> → 自动选中 A 槽位分区 → <code>读取GPT分区表成功</code>。</li>
+<li>记下当前槽位：<strong>A 槽 → 操作 <code>system_a</code>；B 槽 → 操作 <code>system_b</code></strong>。视频中的设备是 A 槽，分区列表里 <code>system_a</code> 起始扇区 26248、大小 1.7GB。</li>
+</ol>
+<figure><img loading="lazy" src="images/01_选择引导红魔8系列.jpg" alt="选择设备/引导/配置：红魔8系列"><figcaption><span>图 1</span>选择设备/引导/配置：红魔8系列</figcaption></figure>
+<figure><img loading="lazy" src="images/02_读信息_当前槽位A.jpg" alt="读信息，当前槽位 A"><figcaption><span>图 2</span>读信息，当前槽位 A</figcaption></figure>
+</div></section>
+<section class="step"><div class="step-head"><span class="step-badge">STEP 2</span><h3>全选备份所有分区（必做，救砖底牌）</h3></div><div class="step-body">
+<ol>
+<li>点击 <strong>「全选」</strong>（此时已选择 116 个分区）。</li>
+<li><strong>取消勾选 <code>emulated</code>（约 48GB，相册/视频等用户数据）和 <code>userdata</code>（约 99.5MB，用户设置）</strong>，其余 114 个分区全部保留。</li>
+<li>勾选 <strong>「生成XML」</strong>（回读后会自动生成分区表 XML，恢复时使用）。</li>
+<li>点击 <strong>「回读（已选114）」</strong>，在弹窗中新建并选中备份文件夹（视频里是桌面「大疆备份」），确认。</li>
+<li>等待进度到 100%，日志逐个显示 <code>读取[0](分区名) 成功</code>，最后提示「所有操作执行完成！」。</li>
+<li>备份文件夹里会得到各分区的 <code>.img/.bin</code> 文件和 XML，<strong>务必整个妥善保存</strong>。</li>
+</ol>
+<figure><img loading="lazy" src="images/03_全选备份116个分区.jpg" alt="全选备份"><figcaption><span>图 3</span>全选备份</figcaption></figure>
+<figure><img loading="lazy" src="images/04_取消emulated和userdata.jpg" alt="取消 emulated 和 userdata"><figcaption><span>图 4</span>取消 emulated 和 userdata</figcaption></figure>
+</div></section>
+<section class="step"><div class="step-head"><span class="step-badge">STEP 3</span><h3>单独回读 system_a.img</h3></div><div class="step-body">
+<ol>
+<li>再次点击 <strong>「读信息」</strong>（会清空之前的勾选）。</li>
+<li>在分区列表中 <strong>只勾选 <code>system_a</code></strong>。</li>
+<li><strong>取消勾选「生成XML」</strong>。</li>
+<li>点击 <strong>「回读（已选1）」</strong>，选择保存目录，等待进度 100%（约 1.7GB），得到 <code>system_a.img</code>（1,782,580 KB）。</li>
+<li>把 <code>system_a.img</code> 放到桌面，后续都在它上面操作。</li>
+</ol>
+<figure><img loading="lazy" src="images/05_回读进度.jpg" alt="回读进度"><figcaption><span>图 5</span>回读进度</figcaption></figure>
+</div></section>
+<section class="step"><div class="step-head"><span class="step-badge">STEP 4</span><h3>确认要替换的 13 个提示音</h3></div><div class="step-body">
+<p>用 7-Zip 打开 <code>system_a.img</code>，进入 <code>vendor/etc/sound/</code>；或直接把镜像交给 AI 助手分析。该目录下除了大量 <code>1_ar.wav</code>、<code>2_de.wav</code> 之类多语言语音包（<strong>不要动</strong>），共有 <strong>13 个提示音 WAV</strong> 需要替换：</p>
+<div class="table-wrap"><table><thead><tr><th>分类</th><th>文件名</th><th>声道</th><th>采样率</th><th>位深</th><th>时长</th></tr></thead><tbody><tr><td>倒计时提示音（3 个）</td><td><code>countdown.wav</code> <code>countdown2.wav</code> <code>countdown4.wav</code></td><td>立体声 2ch</td><td>48 kHz</td><td>16 bit</td><td>—</td></tr><tr><td>录制提示音（3 个）</td><td><code>rec.wav</code> <code>start_rec.wav</code> <code>stop_rec.wav</code></td><td>立体声 2ch</td><td>48 kHz</td><td>16 bit</td><td>约 0.2 s</td></tr><tr><td>拍照提示音（1 个）</td><td><code>cap.wav</code></td><td>立体声 2ch</td><td>48 kHz</td><td>16 bit</td><td>0.1 s</td></tr><tr><td>拍照 / 连拍提示音（6 个）</td><td><code>capture.wav</code> <code>cap_burst_2p_1s.wav</code> <code>cap_burst_3p_1s.wav</code> <code>cap_burst_5p_1s.wav</code> <code>cap_burst_10p_1s.wav</code> <code>cap_burst_30p_3s.wav</code></td><td>立体声 2ch</td><td>44.1 kHz</td><td>24 bit</td><td>0.1~1.0 s</td></tr></tbody></table></div>
+<p>要点：</p>
+<ul>
+<li><strong>7 个 48 kHz / 16 bit</strong>：<code>cap.wav</code>、3 个 <code>countdown*</code>、<code>rec.wav</code>、<code>start_rec.wav</code>、<code>stop_rec.wav</code>；
+</li>
+<li><strong>6 个 44.1 kHz / 24 bit</strong>：<code>capture.wav</code> 和 5 个 <code>cap_burst_*</code>（也是整个 system 音频库里仅有的 6 个 24 bit 文件）；
+</li>
+<li>替换文件必须：<strong>同名、同声道、同采样率、同位深</strong>，PCM Signed 编码、小端，时长尽量与原文件接近（约 1 秒，太长容易重叠）；
+</li>
+<li>视频里 UP 主提到：倒计时提示音会在关机等场景响，<strong>如果不想保留关机提示音，替换时可以不放 <code>countdown4.wav</code>（直接删掉）</strong>，设备就不会播放；他本人的选择是保留并替换。
+</li>
+</ul>
+<figure><img loading="lazy" src="images/06_WorkBuddy识别13个音频.jpg" alt="AI 识别 13 个音频"><figcaption><span>图 6</span>AI 识别 13 个音频</figcaption></figure>
+<figure><img loading="lazy" src="images/07_AI生成的简明教程md.jpg" alt="AI 生成的简明教程 md（可选）"><figcaption><span>图 7</span>AI 生成的简明教程 md（可选）</figcaption></figure>
+</div></section>
+<section class="step"><div class="step-head"><span class="step-badge">STEP 5</span><h3>用 Audacity 准备替换音频</h3></div><div class="step-body">
+<ol>
+<li>打开 Audacity（视频用 audacity-win-4.0.2），把你的音频文件拖进窗口。</li>
+<li>点击菜单 <strong>「编辑 → 元数据」</strong> 打开「元数据编辑器」，确认 Track title、Artist name、Album title、Track number、Year、Comments 等标签<strong>全部为空</strong>（有内容就删掉），点 <strong>「应用」</strong> 再关闭——避免旧标签被写进 WAV。</li>
+<li>点击 <strong>「文件 → 导出音频 → 导出为 WAV」</strong>，按目标文件设置：</li>
+</ol>
+<p>- 格式：<strong>WAV (Microsoft)</strong> - 声道：<strong>立体声</strong> - 采样率：<strong>48000 Hz</strong> 或 <strong>44100 Hz</strong>（按上表） - 编码：<strong>Signed 24-bit PCM</strong> 或 <strong>Signed 16-bit PCM</strong>（按上表） - 也可以点对话框里的 <strong>「编辑元数据」</strong> 再次确认标签为空</p>
+<ol>
+<li>点 <strong>「导出」</strong>。视频里 UP 主导出了 44.1 kHz / 24 bit 和 48 kHz / 24 bit 两种版本（如 <code>kkk_44100hz_24bit_stereo.wav</code>），下一步交给 AI 按表批量转换。</li>
+</ol>
+<figure><img loading="lazy" src="images/09_Audacity元数据编辑器.jpg" alt="Audacity 元数据编辑器"><figcaption><span>图 8</span>Audacity 元数据编辑器</figcaption></figure>
+<figure><img loading="lazy" src="images/10_Audacity导出WAV设置.jpg" alt="导出 WAV 设置"><figcaption><span>图 9</span>导出 WAV 设置</figcaption></figure>
+</div></section>
+<section class="step"><div class="step-head"><span class="step-badge">STEP 6</span><h3>让 AI 批量生成 13 个替换文件并打包</h3></div><div class="step-body">
+<p>视频里用的是豆包 App（模型 DeepSeek V4.1 Flash），同样也可以用 WorkBuddy AI 完成：</p>
+<ol>
+<li>新建任务，<strong>上传 <code>system_a.img</code></strong>，把 13 个文件名发给它，让它从镜像里把这 13 个原始提示音提取到本地（视频中输出到 <code>extracted_sounds</code> 文件夹）。</li>
+<li>发送你准备好的音频（如 <code>kkk.wav</code>），让 AI <strong>对照上面的格式表</strong>，把音频批量转换成 13 个对应采样率/位深的 WAV，文件名与原文件一一对应。</li>
+<li>让 AI 按 <code>vendor/etc/sound/</code> 的目录结构打包成 zip（视频里是 <code>replaced_sounds_vendor_etc_sound.zip</code>，约 2.7MB，含 13 个 WAV + <code>SHA256SUMS.txt</code> 校验清单），下载并解压。</li>
+<li><strong>注意</strong>：如果直接让 AI 改 <code>system_a.img</code> 并保持原大小，AI 会以&quot;高风险系统分区操作&quot;为由拒绝（视频里豆包就拒绝了）。这是正常的，改镜像用下一步的 DiskGenius 手动完成。</li>
+</ol>
+<figure><img loading="lazy" src="images/08_豆包上传镜像并输入13个文件名.jpg" alt="上传镜像并输入 13 个文件名"><figcaption><span>图 10</span>上传镜像并输入 13 个文件名</figcaption></figure>
+<figure><img loading="lazy" src="images/11_AI提取出的13个原始提示音.jpg" alt="AI 提取 13 个原始提示音"><figcaption><span>图 11</span>AI 提取 13 个原始提示音</figcaption></figure>
+<figure><img loading="lazy" src="images/12_豆包拒绝直接修改镜像.jpg" alt="豆包拒绝直接修改镜像"><figcaption><span>图 12</span>豆包拒绝直接修改镜像</figcaption></figure>
+</div></section>
+<section class="step"><div class="step-head"><span class="step-badge">STEP 7</span><h3>用 DiskGenius 把新音频写进 system_a.img</h3></div><div class="step-body">
+<ol>
+<li>打开 DiskGenius（V6.0.1.1645 x64 专业版）。</li>
+<li>把 <code>system_a.img</code> 拖进窗口（或 文件 → 打开磁盘镜像），左侧出现 <code>HD0: system_a.img(2GB)</code>，可见一个 1.7GB 的 EXT4 分区。</li>
+<li>左侧目录树依次展开：<strong>vendor → etc → sound</strong>，右侧能看到 <code>1_ar.wav</code> 等语音包和 13 个目标文件。</li>
+<li>打开解压后的 <code>replaced_sounds_vendor_etc_sound/vendor/etc/sound/</code>，选中 13 个新 WAV，<strong>拖到 DiskGenius 的 <code>/vendor/etc/sound/</code> 窗口里</strong>。</li>
+<li>弹出「文件复制选项」：目标文件夹 <code>/vendor/etc/sound</code>，<strong>当文件已存在时选择「替换」</strong>，点「确定」。</li>
+<li>弹出「复制文件」进度：<code>复制完成 13 个文件，数据量: 2.8MB（2885252 字节）</code>，整体进度 100%。</li>
+<li>按提示保存更改（写回 <code>system_a.img</code>，镜像大小保持不变）。</li>
+</ol>
+<figure><img loading="lazy" src="images/13_DiskGenius打开system_a镜像.jpg" alt="DiskGenius 打开镜像"><figcaption><span>图 13</span>DiskGenius 打开镜像</figcaption></figure>
+<figure><img loading="lazy" src="images/14_DiskGenius进入sound目录.jpg" alt="DiskGenius 进入 sound 目录"><figcaption><span>图 14</span>DiskGenius 进入 sound 目录</figcaption></figure>
+<figure><img loading="lazy" src="images/15_文件复制选项_选择替换.jpg" alt="文件复制选项：选择替换"><figcaption><span>图 15</span>文件复制选项：选择替换</figcaption></figure>
+<figure><img loading="lazy" src="images/16_复制完成13个文件.jpg" alt="复制完成 13 个文件"><figcaption><span>图 16</span>复制完成 13 个文件</figcaption></figure>
+</div></section>
+<section class="step"><div class="step-head"><span class="step-badge">STEP 8</span><h3>刷回修改后的 system_a.img</h3></div><div class="step-body">
+<ol>
+<li>回到「刷机匣」（如果重开过：重新「选择设备/引导/配置」→ 红魔8系列 → 端口自动）。</li>
+<li>点击 <strong>「读信息」</strong>，确认当前槽位仍为 <strong>A</strong>。</li>
+<li><strong>只勾选 <code>system_a</code></strong>，取消勾选「生成XML」。</li>
+<li>在 <code>system_a</code> 行的「文件」列点击选择文件，选中桌面<strong>被 DiskGenius 修改过</strong>的 <code>system_a.img</code>（1,782,580 KB，修改时间为刚才）。</li>
+<li>确认右侧按钮为 <strong>「刷入（已选1）」</strong>，点击开始。</li>
+<li>等待写入进度 100%（约 1 分钟，35~45 MB/s）：日志依次为 <code>Firehose 发送NOP命令...成功</code> → <code>配置设备 [ufs] 成功 UFS/4096</code> → <code>[QFI] 写入: system_a.img =&gt; [0](system_a 扇区地址: 26...)</code> → <code>进度: 4.2% … 78.9% … 100% 写入成功</code>。</li>
+<li>提示操作完成后拔掉数据线。</li>
+</ol>
+<figure><img loading="lazy" src="images/19_重新选择引导.jpg" alt="重新选择引导"><figcaption><span>图 17</span>重新选择引导</figcaption></figure>
+<figure><img loading="lazy" src="images/17_选择修改后的system_a.img.jpg" alt="选择修改后的镜像"><figcaption><span>图 18</span>选择修改后的镜像</figcaption></figure>
+<figure><img loading="lazy" src="images/18_刷入进度.jpg" alt="刷入进度"><figcaption><span>图 19</span>刷入进度</figcaption></figure>
+</div></section>
+<section class="step"><div class="step-head"><span class="step-badge">STEP 9</span><h3>开机验证</h3></div><div class="step-body">
+<ol>
+<li>按电源键开机：屏幕出现 DJI Logo，正常进入系统（首次开机稍慢）。</li>
+<li>在相机屏幕进入 <strong>设置 → 提示音</strong>，确认提示音开关已打开（视频里 UP 主专门进设置开启）。</li>
+<li>关机 / 开机 / 录制 / 拍照 / 连拍，听到的就是你替换后的新提示音。视频结尾实拍演示了相机正常显示画面、正常播放替换后的提示音。</li>
+</ol>
+<figure><img loading="lazy" src="images/20_实拍_写入78.9%.jpg" alt="实拍：写入 78.9%"><figcaption><span>图 20</span>实拍：写入 78.9%</figcaption></figure>
+<figure><img loading="lazy" src="images/21_实拍_开机DJI_Logo.jpg" alt="实拍：开机 DJI Logo"><figcaption><span>图 21</span>实拍：开机 DJI Logo</figcaption></figure>
+<figure><img loading="lazy" src="images/22_实拍_设置提示音.jpg" alt="实拍：设置提示音"><figcaption><span>图 22</span>实拍：设置提示音</figcaption></figure>
+<figure><img loading="lazy" src="images/23_实拍_刷机后正常使用.jpg" alt="实拍：刷机后正常使用"><figcaption><span>图 23</span>实拍：刷机后正常使用</figcaption></figure>
+</div></section>
+<h2 id="sec4"><span class="h2-bar"></span>四、常见问题与排错</h2>
+<div class="table-wrap"><table><thead><tr><th>现象</th><th>原因 / 解决</th></tr></thead><tbody><tr><td>日志一直停在「正在等待 9008 设备连接」</td><td>设备未进入 9008、数据线接触不良或驱动未装；到设备管理器确认有 <code>Qualcomm HS-USB QDLoader 9008 (COM3)</code>，重新进 9008</td></tr><tr><td>读信息失败 / 某个 LUN 读取失败</td><td>换线换 USB 口、重新进入 9008；确认引导选的是「红魔8系列」</td></tr><tr><td>当前槽位是 B</td><td>把流程中的 <code>system_a</code> 全部换成 <code>system_b</code>（回读、修改、刷入都是 system_b）</td></tr><tr><td>刷完提示音没变</td><td>确认刷入的是修改后的 <code>system_a.img</code>、13 个文件同名同格式、相机「提示音」开关已开；可重新回读 system_a 检查文件</td></tr><tr><td>提示音有杂音 / 不完整</td><td>重新按格式导出（PCM Signed 小端，48kHz/16bit 或 44.1kHz/24bit，立体声），时长控制在 1 秒左右</td></tr><tr><td>想恢复原样</td><td>用第 2 步备份的全部分区 + XML 重新刷回，或单独刷回原始 <code>system_a.img</code></td></tr><tr><td>设备不开机</td><td>保持冷静，不要反复乱刷；重新进入 9008，用备份 XML 全量恢复</td></tr></tbody></table></div>
+<h2 id="sec5"><span class="h2-bar"></span>五、原视频时间轴</h2>
+<div class="table-wrap"><table><thead><tr><th>时间</th><th>内容</th></tr></thead><tbody><tr><td>00:00</td><td>片头：本期主题「大疆 Action 5 Pro 刷机改提示音」</td></tr><tr><td>00:40</td><td>打开 OBS 开始录屏</td></tr><tr><td>00:52</td><td>B 站搜索参考教程（解锁 BL 视频，链接放简介）</td></tr><tr><td>01:24</td><td>刷机匣：选择设备/引导/配置，搜索红魔 → 红魔8系列，端口自动</td></tr><tr><td>01:38</td><td>设备管理器确认 9008 端口，点击「读信息」</td></tr><tr><td>01:52</td><td>日志显示当前槽位 A，分区列表找到 system_a</td></tr><tr><td>02:34</td><td>全选 116 个分区 → 取消 emulated/userdata → 勾选生成 XML</td></tr><tr><td>03:06</td><td>回读 114 个分区，选择桌面新建的备份文件夹</td></tr><tr><td>03:14</td><td>回读进度 100%，备份完成</td></tr><tr><td>03:50</td><td>重新「读信息」，只勾选 system_a、取消生成 XML，回读 1.7GB 的 system_a.img</td></tr><tr><td>04:20</td><td>整理镜像；把镜像与问题交给 AI 分析</td></tr><tr><td>04:30</td><td>WorkBuddy AI（DeepSeek-V4.1-Flash）识别出 13 个提示音并给出格式表</td></tr><tr><td>05:06</td><td>查看 AI 生成的《大疆Action5Pro系统音频替换教程_简明版.md》</td></tr><tr><td>05:50</td><td>打开豆包，选 DeepSeek V4.1 Flash，上传 system_a.img 并列出 13 个文件名</td></tr><tr><td>06:50</td><td>AI 从镜像中提取出 13 个原始提示音</td></tr><tr><td>07:00</td><td>准备自定义音频，打开 Audacity</td></tr><tr><td>07:24</td><td>清空元数据 → 应用 → 导出 WAV（48kHz / Signed 24-bit PCM / 立体声）</td></tr><tr><td>08:20</td><td>回豆包发送 kkk.wav，AI 按表批量生成 13 个替换文件并打包 zip</td></tr><tr><td>10:08</td><td>豆包拒绝直接修改 system_a.img（高风险操作）</td></tr><tr><td>10:24</td><td>改用 DiskGenius 打开 system_a.img</td></tr><tr><td>11:14</td><td>解压 AI 生成的 zip</td></tr><tr><td>11:30</td><td>进入 /vendor/etc/sound/，拖入 13 个新 WAV → 选择「替换」→ 复制完成 13 个文件</td></tr><tr><td>11:58</td><td>回刷机匣重新选引导、读信息</td></tr><tr><td>12:08</td><td>只勾选 system_a，选择修改后的 system_a.img</td></tr><tr><td>12:36</td><td>开始刷入，约 1 分钟到 100%</td></tr><tr><td>12:40</td><td>实拍：写入 78.9% → 开机出现 DJI Logo → 设置里打开提示音 → 正常使用并播放新提示音</td></tr></tbody></table></div>
+<p>*说明：本文由视频逐段截图识别与整理而成；字幕为自动识别，部分工具名与提示词已按画面内容校正。操作前请再次确认设备型号、槽位与备份。*</p>
+
+  <footer>
+    <p><b>整理说明：</b>本文由视频逐段截图识别与整理而成。原视频字幕为自动生成，部分工具名、提示词与文件名已对照画面内容校正（如「刷机匣 / GeekFlashTool」「Audacity」「DiskGenius」「countdown4.wav」等）。</p>
+    <p>参考：B 站 UP 主「蕾青Linnea」《【全网首发视频教程】DJI Action 5Pro刷机、解BL锁、刷机、开启adb、开Minecraft服务器教程！》。操作前请再次确认设备型号、当前槽位与备份完整性。</p>
+  </footer>
+</main>
+<a class="totop" href="#" title="回到顶部">↑</a>
+</body>
+</html>
